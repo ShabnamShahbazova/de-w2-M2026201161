@@ -1,0 +1,25 @@
+{
+  "student_id": "2026201161",
+  "customers_rows": [
+    2185,
+    2161
+  ],
+  "orders_rows": [
+    61520,
+    60506
+  ],
+  "facts": {
+    "cust_dup": 24,
+    "dup_full_rows": 359,
+    "amount_non_numeric": 199,
+    "amount_na_text": 199,
+    "amount_negative": 326,
+    "amount_outlier": 92,
+    "date_unparsable": 0,
+    "date_future": 130,
+    "status_capital_completed": 14876,
+    "raw_rows": 61520,
+    "clean_rows": 60506
+  },
+  "log_steps": 13
+}

@@ -1,0 +1,13 @@
+ölçü,problem,say,necə yoxladım
+tamlıq,customers.email boş,89,isna().sum()
+tamlıq,orders.amount = 'N/A' (ədədi sütunda mətn),199,value_counts() / to_numeric(errors='coerce')
+unikallıq,customers: tam dublikat sətir,24,duplicated().sum()
+unikallıq,orders: tam dublikat sətir,359,duplicated().sum()
+düzgünlük,orders.amount mənfi,326,(amount < 0).sum()
+düzgünlük,orders.amount ədədə çevrilmir,199,to_numeric(errors='coerce').isna()
+ardıcıllıq,customers.city — fərqli yazılış sayı (4 şəhər üçün),11,value_counts() — kanonik formadan əvvəl
+ardıcıllıq,orders.status 'Completed' (böyük hərflə),14876,value_counts() — kanonik formadan əvvəl
+ardıcıllıq,customers.phone — fərqli format sayı,3,phone.str[:5].value_counts()
+vaxtında olma,orders: gələcək tarix (>2026),130,dt.year > 2026
+dəqiqlik,orders: məbləğ 500× şişirdilmiş kənar dəyər,92,amount > 10 000
+dəqiqlik,orders: parse olunmayan tarix,0,to_datetime(errors='coerce').isna()
