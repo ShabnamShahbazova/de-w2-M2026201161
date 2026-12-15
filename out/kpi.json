@@ -1,0 +1,42 @@
+{
+  "orders_total": 60506,
+  "orders_completed": 29881,
+  "revenue_completed": 2571470.01,
+  "revenue_completed_no_outliers": 1463870.01,
+  "revenue_outlier_delta": 1107600.0,
+  "revenue_outlier_delta_percent": 75.66,
+  "pivot_rows": 6,
+  "pivot_cols": 13,
+  "median_days_1st_2nd_order": 18.0,
+  "mean_days_1st_2nd_order": 26.07,
+  "customers_with_2plus_orders": 2191,
+  "top_month_by_revenue": {
+    "month": "2026-09",
+    "revenue": 321581.61
+  },
+  "top_city_by_revenue": {
+    "city": "Bakı",
+    "revenue": 706784.88
+  },
+  "monthly_revenue": {
+    "2026-09": 321581.61,
+    "2026-07": 268875.92,
+    "2026-02": 248977.89,
+    "2026-03": 241954.33,
+    "2026-12": 232112.42,
+    "2026-01": 223752.53,
+    "2026-06": 207250.42,
+    "2026-11": 189536.89,
+    "2026-08": 188207.43,
+    "2026-05": 180237.42,
+    "2026-10": 138105.22,
+    "2026-04": 130877.93
+  },
+  "city_revenue": {
+    "Bakı": 706784.88,
+    "Sumqayıt": 701956.85,
+    "Gəncə": 610125.74,
+    "Lənkəran": 453024.99,
+    "(naməlum)": 99577.55
+  }
+}
