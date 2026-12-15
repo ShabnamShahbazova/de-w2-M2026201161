@@ -1,0 +1,67 @@
+=== Həftə tapşırığı — addım: 01_profile ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-15 09:57:52 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+PS> python src/01_profile.py
+==============================================================================
+CUSTOMERS — customers_2026201161.jsonl
+==============================================================================
+shape: (2185, 4)
+<class 'pandas.DataFrame'>
+RangeIndex: 2185 entries, 0 to 2184
+Data columns (total 4 columns):
+ #   Column       Non-Null Count  Dtype
+---  ------       --------------  -----
+ 0   customer_id  2185 non-null   int64
+ 1   city         2185 non-null   str  
+ 2   email        2095 non-null   str  
+ 3   phone        2185 non-null   str  
+dtypes: int64(1), str(3)
+memory usage: 142.7 KB
+
+
+isna().sum():
+ customer_id     0
+city            0
+email          90
+phone           0
+
+duplicated (tam sətir): 24
+
+duplicated (customer_id): 24
+
+city value_counts():
+ city
+Sumgait     291
+Lankaran    275
+Sumqayıt    258
+Lənkəran    256
+Gəncə       199
+Gence       195
+GANJA       185
+BAKU        139
+Bakı        134
+baki        132
+ Bakı       121
+
+phone — ilk 3 simvol:
+ phone
+(055)    730
++994     718
+050-2    100
+050-9     86
+050-1     86
+050-6     86
+050-4     79
+050-8     77
+050-5     75
+050-3     74
+050-7     74
+
+email boş: 90
+
+==============================================================================
+ORDERS — orders_2026201161.csv
+==============================================================================

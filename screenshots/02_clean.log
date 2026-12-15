@@ -1,0 +1,60 @@
+=== Həftə tapşırığı — addım: 02_clean ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-15 09:57:54 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+PS> python src/02_clean.py
+[customers] başlanğıc: 2,185 sətir
+[customers] son: 2,161 sətir
+[orders] başlanğıc: 61,520 sətir
+[orders] son: 60,506 sətir
+
+=== cleaning_log.csv ===
+                                               addım  əvvəl_sətir  sonra_sətir  təsir_edən_sətir                                                səbəb
+        customers: tam dublikat sətirlərin silinməsi         2185         2161                24    unikallıq — generator 1% müştərini iki dəfə yazır
+             customers: city kanonik formaya salındı         2161         2161              1203 ardıcıllıq — eyni şəhər 'Bakı'/'BAKU'/'baki'/' Ba...
+  customers: telefon +994XXXXXXXXX formatına salındı         2161         2161              1450 ardıcıllıq — '+994 50 ', '050-', '(055) ' üç fərq...
+customers: email aşağı registrə salındı və yoxlan...         2161         2161                89 tamlıq/düzgünlük — 89 email boşdur, 0 email sinta...
+customers: customer_id üzrə təkrar sətirlərin sil...         2161         2161                 0        unikallıq — eyni customer_id bir neçə sətirdə
+           orders: tam dublikat sətirlərin silinməsi        61520        61161               359     unikallıq — generator 0.6% sifarişi təkrar yazır
+          orders: 'N/A' və boş məbləğlərin silinməsi        61161        60962               199 tamlıq/düzgünlük — 'N/A' mətni ədədi sütunda; dol...
+         orders: mənfi məbləğli sətirlərin silinməsi        60962        60636               326 düzgünlük — qaytarılma ayrıca cədvəl tələb edir; ...
+     orders: kənar məbləğlər bayraqlandı (silinmədi)        60636        60636                92 dəqiqlik — >10,000 dəyərlər 500× şişirdilmiş səs-...
+                orders: order_date DD.MM.YYYY → date        60636        60636                 0 dəqiqlik — mətn tarix; format xətası olan sətir t...
+        orders: gələcək tarixli sətirlərin silinməsi        60636        60506               130 vaxtında olma — data 2026 ilini əhatə edir, 15.03...
+              orders: status kanonik formaya salındı        60506        60506             14876 ardıcıllıq — 'Completed'/'completed' eyni statusu...
+   orders: order_id üzrə təkrar sətirlərin silinməsi        60506        60506                 0                unikallıq — eyni order_id iki sətirdə
+
+=== keyfiyyət ölçüləri ===
+         ölçü                                          problem   say                                necə yoxladım
+       tamlıq                              customers.email boş    89                                 isna().sum()
+       tamlıq       orders.amount = 'N/A' (ədədi sütunda mətn)   199 value_counts() / to_numeric(errors='coerce')
+    unikallıq                    customers: tam dublikat sətir    24                           duplicated().sum()
+    unikallıq                       orders: tam dublikat sətir   359                           duplicated().sum()
+    düzgünlük                              orders.amount mənfi   326                           (amount < 0).sum()
+    düzgünlük                    orders.amount ədədə çevrilmir   199           to_numeric(errors='coerce').isna()
+   ardıcıllıq customers.city — fərqli yazılış sayı (4 şəhər...    11      value_counts() — kanonik formadan əvvəl
+   ardıcıllıq         orders.status 'Completed' (böyük hərflə) 14876      value_counts() — kanonik formadan əvvəl
+   ardıcıllıq             customers.phone — fərqli format sayı     3                 phone.str[:5].value_counts()
+vaxtında olma                    orders: gələcək tarix (>2026)   130                               dt.year > 2026
+     dəqiqlik      orders: məbləğ 500× şişirdilmiş kənar dəyər    92                              amount > 10 000
+     dəqiqlik                    orders: parse olunmayan tarix     0          to_datetime(errors='coerce').isna()
+
+[yazıldı] C:\Users\Amin\Documents\Default Project\de-w2-M2026201161\cleaning_log.csv
+
+PS> Get-Content cleaning_log.csv -Encoding UTF8
+addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+customers: tam dublikat sətirlərin silinməsi,2185,2161,24,unikallıq — generator 1% müştərini iki dəfə yazır
+customers: city kanonik formaya salındı,2161,2161,1203,ardıcıllıq — eyni şəhər 'Bakı'/'BAKU'/'baki'/' Bakı ' kimi 2–4 yazılışda gəlir
+customers: telefon +994XXXXXXXXX formatına salındı,2161,2161,1450,"ardıcıllıq — '+994 50 ', '050-', '(055) ' üç fərqli format; 9 rəqəm olmayanlar etibarsız"
+customers: email aşağı registrə salındı və yoxlanıldı,2161,2161,89,"tamlıq/düzgünlük — 89 email boşdur, 0 email sintaksisə uyğun deyil"
+customers: customer_id üzrə təkrar sətirlərin silinməsi,2161,2161,0,unikallıq — eyni customer_id bir neçə sətirdə
+orders: tam dublikat sətirlərin silinməsi,61520,61161,359,unikallıq — generator 0.6% sifarişi təkrar yazır
+orders: 'N/A' və boş məbləğlərin silinməsi,61161,60962,199,tamlıq/düzgünlük — 'N/A' mətni ədədi sütunda; doldurmaq üçün heç bir siqnal yoxdur
+orders: mənfi məbləğli sətirlərin silinməsi,60962,60636,326,düzgünlük — qaytarılma ayrıca cədvəl tələb edir; gəlirə mənfi yazmaq olmaz
+orders: kənar məbləğlər bayraqlandı (silinmədi),60636,60636,92,"dəqiqlik — >10,000 dəyərlər 500× şişirdilmiş səs-küydür; silinmir, hesabatda hər iki rəqəm verilir"
+orders: order_date DD.MM.YYYY → date,60636,60636,0,dəqiqlik — mətn tarix; format xətası olan sətir tarixsiz qalır
+orders: gələcək tarixli sətirlərin silinməsi,60636,60506,130,"vaxtında olma — data 2026 ilini əhatə edir, 15.03.2027 kimi tarix məntiqsizdir"
+orders: status kanonik formaya salındı,60506,60506,14876,ardıcıllıq — 'Completed'/'completed' eyni statusun iki yazılışıdır
+orders: order_id üzrə təkrar sətirlərin silinməsi,60506,60506,0,unikallıq — eyni order_id iki sətirdə

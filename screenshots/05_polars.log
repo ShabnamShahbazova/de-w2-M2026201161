@@ -1,0 +1,104 @@
+=== Həftə tapşırığı — addım: 05_polars ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-15 09:58:05 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+PS> python src/05_polars.py
+polars  2.2.0 / pandas 3.1.2
+  polars run 1: 0.145s
+  pandas run 1: 0.158s
+  polars run 2: 0.034s
+  pandas run 2: 0.146s
+  polars run 3: 0.033s
+  pandas run 3: 0.144s
+
+--- optimallaşdırılmış Polars planı ---
+AGGREGATE[maintain_order: false]
+  [col("amount").sum()] BY [col("city"), col("year_month")]
+  FROM
+  simple π 3/3 ["city", "year_month", "amount"]
+     WITH_COLUMNS:
+     [col("city").fill_null(["(naməlum)"]), col("order_date").dt.to_string().alias("year_month")] 
+      simple π 3/3 ["order_date", "amount", "city"]
+        LEFT JOIN:
+        LEFT PLAN ON: [col("customer_id")]
+          simple π 3/3 ["order_date", "amount", ... 1 other column]
+            FILTER col("status") == "completed"
+            FROM
+              simple π 4/4 ["order_date", "amount", ... 2 other columns]
+                UNIQUE[maintain_order: false, keep_strategy: First] BY Some(["order_id"])
+                  simple π 5/5 ["order_date", "amount", ... 3 other columns]
+                     WITH_COLUMNS:
+                     [col("status").str.strip_chars([null]).str.to_lowercase()] 
+                      FILTER ((col("order_date") >= -262143-01-01) & (col("order_date") < 2027-01-01))
+                      FROM
+                         WITH_COLUMNS:
+                         [col("order_date").str.strptime(["raise"])] 
+                          FILTER (col("amount") >= 0.0)
+                          FROM
+                             WITH_COLUMNS:
+                             [col("amount").cast(Float64)] 
+                              UNIQUE[maintain_order: true, keep_strategy: Any] BY None
+                                Csv SCAN [C:/Users/Amin/Documents/Default Project/de-w2-M2026201161/data/orders_2026201161.csv]
+                                PROJECT */5 COLUMNS
+                                ESTIMATED ROWS: 68454
+        RIGHT PLAN ON: [col("customer_id")]
+          UNIQUE[maintain_order: false, keep_strategy: First] BY Some(["customer_id"])
+             WITH_COLUMNS:
+             [col("city").str.strip_chars([null]).replace_strict([["Bakı", "BAKU", … "Lankaran"], ["Bakı", "Bakı", … "Lənkəran"], "(naməlum)"])] 
+              simple π 2/2 ["customer_id", "city"]
+                UNIQUE[maintain_order: true, keep_strategy: Any] BY None
+                  NDJson SCAN [C:/Users/Amin/Documents/Default Project/de-w2-M2026201161/data/customers_2026201161.jsonl]
+                  PROJECT */4 COLUMNS
+        END LEFT JOIN
+
+--- nəticə ---
+{
+  "runs": 3,
+  "polars_sec": [
+    0.145,
+    0.034,
+    0.033
+  ],
+  "polars_mean_sec": 0.071,
+  "pandas_sec": [
+    0.158,
+    0.146,
+
+PS> Get-Content out/bench_pandas_polars.json -Encoding UTF8
+{
+  "runs": 3,
+  "polars_sec": [
+    0.145,
+    0.034,
+    0.033
+  ],
+  "polars_mean_sec": 0.071,
+  "pandas_sec": [
+    0.158,
+    0.146,
+    0.144
+  ],
+  "pandas_mean_sec": 0.149,
+  "speedup_polars_vs_pandas": 2.11,
+  "same_shape": true,
+  "polars_shape": [
+    5,
+    12
+  ],
+  "pandas_shape": [
+    5,
+    12
+  ],
+  "max_abs_diff": 0.0,
+  "results_equal": true,
+  "vs_step4_pivot": {
+    "checked": true,
+    "ref_file": "pivot_city_month.csv",
+    "max_abs_diff_vs_step4": 0.0,
+    "equal": true
+  },
+  "polars_version": "2.2.0",
+  "pandas_version": "3.1.2"
+}

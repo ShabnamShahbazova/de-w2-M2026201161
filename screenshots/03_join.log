@@ -1,0 +1,25 @@
+=== Həftə tapşırığı — addım: 03_join ===
+student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
+whoami  : enleul001\amin
+date    : 2026-12-15 09:58:02 +04:00
+os      : nt  python: 3.12.10
+------------------------------------------------------------------------------
+PS> python src/03_join.py
+{
+  "orders_clean_rows": 60506,
+  "customers_clean_rows": 2161,
+  "matched": 59703,
+  "unmatched": 803,
+  "unmatched_share": 0.01327,
+  "unmatched_amount_sum": 190756.71,
+  "handling": "silinmədi — city = '(naməlum)' kimi saxlanıldı",
+  "revenue_kept_percent": 96.571
+}
+
+city paylanması (birləşmədən sonra):
+city
+Gəncə        15757
+Sumqayıt     15034
+Lənkəran     14509
+Bakı         14403
+(naməlum)      803
