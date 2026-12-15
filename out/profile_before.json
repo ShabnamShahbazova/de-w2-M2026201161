@@ -1,0 +1,80 @@
+{
+  "student_id": "2026201161",
+  "customers": {
+    "file": "customers_2026201161.jsonl",
+    "shape": [
+      2185,
+      4
+    ],
+    "isna": {
+      "customer_id": 0,
+      "city": 0,
+      "email": 90,
+      "phone": 0
+    },
+    "dup_full_rows": 24,
+    "dup_customer_id": 24,
+    "city_counts": {
+      "Sumgait": 291,
+      "Lankaran": 275,
+      "Sumqayıt": 258,
+      "Lənkəran": 256,
+      "Gəncə": 199,
+      "Gence": 195,
+      "GANJA": 185,
+      "BAKU": 139,
+      "Bakı": 134,
+      "baki": 132,
+      " Bakı ": 121
+    },
+    "email_missing": 90
+  },
+  "orders": {
+    "file": "orders_2026201161.csv",
+    "shape": [
+      61520,
+      5
+    ],
+    "isna": {
+      "order_id": 0,
+      "customer_id": 0,
+      "order_date": 0,
+      "status": 0,
+      "amount": 0
+    },
+    "dup_full_rows": 359,
+    "dup_order_id": 359,
+    "status_counts": {
+      "cancelled": 15692,
+      "new": 15447,
+      "completed": 15258,
+      "Completed": 15123
+    },
+    "amount_non_numeric": {
+      "N/A": 200
+    },
+    "amount_negative": 329,
+    "amount_gt_10000": 92,
+    "amount_describe": {
+      "count": 61320.0,
+      "mean": 90.98425440313108,
+      "std": 1425.932807500666,
+      "min": -298.91,
+      "25%": 19.33,
+      "50%": 33.38,
+      "75%": 57.34,
+      "max": 190425.0
+    },
+    "date_unparsable": 0,
+    "year_counts": {
+      "2026": 61385,
+      "2027": 135
+    },
+    "orphan_orders": 815
+  },
+  "first_look_suspicions": [
+    "customers.city — eyni şəhər 2–4 fərqli yazılışda ('Bakı', 'BAKU', 'baki', ' Bakı ');",
+    "orders.amount — 'N/A' mətn dəyəri, mənfi məbləğlər və normadan ~500 dəfə böyük dəyərlər;",
+    "orders.order_date — DD.MM.YYYY mətni və 15.03.2027 (gələcək) tarixi;"
+  ]
+}
