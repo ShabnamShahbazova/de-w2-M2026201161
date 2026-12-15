@@ -1,0 +1,35 @@
+{
+  "runs": 3,
+  "polars_sec": [
+    0.145,
+    0.034,
+    0.033
+  ],
+  "polars_mean_sec": 0.071,
+  "pandas_sec": [
+    0.158,
+    0.146,
+    0.144
+  ],
+  "pandas_mean_sec": 0.149,
+  "speedup_polars_vs_pandas": 2.11,
+  "same_shape": true,
+  "polars_shape": [
+    5,
+    12
+  ],
+  "pandas_shape": [
+    5,
+    12
+  ],
+  "max_abs_diff": 0.0,
+  "results_equal": true,
+  "vs_step4_pivot": {
+    "checked": true,
+    "ref_file": "pivot_city_month.csv",
+    "max_abs_diff_vs_step4": 0.0,
+    "equal": true
+  },
+  "polars_version": "2.2.0",
+  "pandas_version": "3.1.2"
+}

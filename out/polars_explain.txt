@@ -1,0 +1,38 @@
+AGGREGATE[maintain_order: false]
+  [col("amount").sum()] BY [col("city"), col("year_month")]
+  FROM
+  simple π 3/3 ["city", "year_month", "amount"]
+     WITH_COLUMNS:
+     [col("city").fill_null(["(naməlum)"]), col("order_date").dt.to_string().alias("year_month")] 
+      simple π 3/3 ["order_date", "amount", "city"]
+        LEFT JOIN:
+        LEFT PLAN ON: [col("customer_id")]
+          simple π 3/3 ["order_date", "amount", ... 1 other column]
+            FILTER col("status") == "completed"
+            FROM
+              simple π 4/4 ["order_date", "amount", ... 2 other columns]
+                UNIQUE[maintain_order: false, keep_strategy: First] BY Some(["order_id"])
+                  simple π 5/5 ["order_date", "amount", ... 3 other columns]
+                     WITH_COLUMNS:
+                     [col("status").str.strip_chars([null]).str.to_lowercase()] 
+                      FILTER ((col("order_date") >= -262143-01-01) & (col("order_date") < 2027-01-01))
+                      FROM
+                         WITH_COLUMNS:
+                         [col("order_date").str.strptime(["raise"])] 
+                          FILTER (col("amount") >= 0.0)
+                          FROM
+                             WITH_COLUMNS:
+                             [col("amount").cast(Float64)] 
+                              UNIQUE[maintain_order: true, keep_strategy: Any] BY None
+                                Csv SCAN [C:/Users/Amin/Documents/Default Project/de-w2-M2026201161/data/orders_2026201161.csv]
+                                PROJECT */5 COLUMNS
+                                ESTIMATED ROWS: 68454
+        RIGHT PLAN ON: [col("customer_id")]
+          UNIQUE[maintain_order: false, keep_strategy: First] BY Some(["customer_id"])
+             WITH_COLUMNS:
+             [col("city").str.strip_chars([null]).replace_strict([["Bakı", "BAKU", … "Lankaran"], ["Bakı", "Bakı", … "Lənkəran"], "(naməlum)"])] 
+              simple π 2/2 ["customer_id", "city"]
+                UNIQUE[maintain_order: true, keep_strategy: Any] BY None
+                  NDJson SCAN [C:/Users/Amin/Documents/Default Project/de-w2-M2026201161/data/customers_2026201161.jsonl]
+                  PROJECT */4 COLUMNS
+        END LEFT JOIN
