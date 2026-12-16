@@ -1,6 +1,6 @@
 === Həftə tapşırığı — addım: 02_clean ===
 student : Şəbnəm Şahbazova  |  ID: 2026201161  |  qrup: 656TR1
-whoami  : enleul001\amin
+whoami  : desktop/sebnem
 date    : 2026-12-15 09:57:54 +04:00
 os      : nt  python: 3.12.10
 ------------------------------------------------------------------------------
@@ -41,7 +41,7 @@ vaxtında olma                    orders: gələcək tarix (>2026)   130        
      dəqiqlik      orders: məbləğ 500× şişirdilmiş kənar dəyər    92                              amount > 10 000
      dəqiqlik                    orders: parse olunmayan tarix     0          to_datetime(errors='coerce').isna()
 
-[yazıldı] C:\Users\Amin\Documents\Default Project\de-w2-M2026201161\cleaning_log.csv
+[yazıldı] C:\Users\sebnem\Documents\Default Project\de-w2-M2026201161\cleaning_log.csv
 
 PS> Get-Content cleaning_log.csv -Encoding UTF8
 addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
