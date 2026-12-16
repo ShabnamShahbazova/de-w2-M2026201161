@@ -16,6 +16,8 @@ AzTU · Python ilə Data Mühəndisliyi (magistratura) · Həftə 2 fərdi tapş
 | `src/03_join.py` | `validate="many_to_one"` + `indicator=True` ilə birləşmə |
 | `src/04_analytics.py` | 4(a) pivot, 4(b) median gün, 4(c) top ay/şəhər |
 | `src/05_polars.py` | Aynı boru xətti **Polars lazy** API ilə + sürət müqayisəsi |
+| `src/capture.py` | Ekran görüntüləri: real çıxışı tutub `screenshots/*.png` yazır |
+| `src/regen_screenshots.py` | Bütün görüntüləri `.log`-lardakı əmrlərlə **yenidən** çəkir |
 | `cleaning_log.csv` | Təmizləmənin **13 addımı** (addım, əvvəl, sonra, təsir, səbəb) |
 | `out/` | Profillər, keyfiyyət ölçüləri, pivotlar, KPI, benchmark |
 | `screenshots/` | `whoami`, `date` və ID görünən 6 ekran görüntüsü |
@@ -35,6 +37,20 @@ python src/03_join.py             # → out/orders_joined.parquet
 python src/04_analytics.py        # → out/pivot_city_month.csv, out/kpi.json
 python src/05_polars.py           # → out/bench_pandas_polars.json
 ```
+
+## Ekran görüntülərini yenidən çəkmək
+
+```powershell
+python src/regen_screenshots.py --dry-run   # yalnız plan: hansı addım, hansı əmrlər
+python src/regen_screenshots.py             # hamısını yenidən çək
+python src/regen_screenshots.py 02_clean    # yalnız seçilmiş addım
+```
+
+`screenshots/*.log`-dakı `PS> ...` sətirləri oxunur və `src/capture.py` eyni
+adla yenidən işlədilir: banner-dəki `whoami`, `date`, `pip list`, `python
+--version` **cari maşının** real nəticələri ilə yenilənir. Mətn əl ilə
+dəyişdirilmir — PNG-də də həmin mətn təsvir olunub, ona görə həm log, həm
+şəkil eyni icradan doğmalıdır.
 
 > `02 → 03 → 04/05` ardıcıllığı **vacibdir**: törəmə fayllar (`out/*.parquet`)
 > repoda saxlanmır, onlar əvvəlki addımların nəticəsidir.
